@@ -66,7 +66,7 @@ jobs:
       - name: Build all module packages
         run: |
           chmod +x ./build.sh
-          ./build.sh Pf2eNpcMaker DnD5eNpcMaker Hero6eNpcMaker Pf2eItemGenerator Dnd5eItemGenerator Pf2eStoreGenerator Dnd5eStoreGenerator Pf2eNationsAndCitiesMaker Pf2eCalendarTimeline ai-battle-map-maker
+          ./build.sh Pf2eNpcMaker DnD5eNpcMaker Hero6eNpcMaker Pf2eItemGenerator Dnd5eItemGenerator Pf2eStoreGenerator Dnd5eStoreGenerator Pf2eNationsAndCitiesMaker Pf2eCalendarTimeline ai-battle-map-maker Sf2eNpcMaker
 
       - name: Inject version + manifest URLs into each module.json
         run: |
@@ -95,6 +95,7 @@ jobs:
           inject Dnd5eStoreGenerator
           inject Pf2eNationsAndCitiesMaker
           inject Pf2eCalendarTimeline
+          inject Sf2eNpcMaker
 
       - name: Zip all module packages
         run: |
@@ -108,6 +109,7 @@ jobs:
           zip -r Dnd5eStoreGenerator.zip        Dnd5eStoreGenerator/
           zip -r Pf2eNationsAndCitiesMaker.zip  Pf2eNationsAndCitiesMaker/
           zip -r Pf2eCalendarTimeline.zip       Pf2eCalendarTimeline/
+          zip -r Sf2eNpcMaker.zip               Sf2eNpcMaker/
 
       - name: Upload release assets
         uses: actions/upload-artifact@v4
@@ -126,6 +128,7 @@ jobs:
             Dnd5eStoreGenerator/
             Pf2eNationsAndCitiesMaker/
             Pf2eCalendarTimeline/
+            Sf2eNpcMaker/
             Pf2eNpcMaker.zip
             DnD5eNpcMaker.zip
             Hero6eNpcMaker.zip
@@ -136,6 +139,7 @@ jobs:
             Dnd5eStoreGenerator.zip
             Pf2eNationsAndCitiesMaker.zip
             Pf2eCalendarTimeline.zip
+            Sf2eNpcMaker.zip
 
   # ── Release 1 of 10: Pf2eNpcMaker (immediate) ─────────────────────────────────
   release-pf2e-npc:
@@ -1560,3 +1564,163 @@ jobs:
               }
             }"
           notify_foundry "$FOUNDRYVTT_AI_BATTLE_MAP_MAKER_RELEASE_TOKEN" "$PAYLOAD"
+
+  # ── Release 11 of 11: Sf2eNpcMaker ──────────────────────────────────────
+  # NOTE: Requires GitHub repo JamesCfer/Sf2eNpcMaker to exist and
+  # MODULES_RELEASE_PAT to have push access.
+  release-sf2e-npc:
+    needs: [build, release-ai-battle-map-maker]
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - name: Stagger release (skipped for major versions)
+        if: needs.build.outputs.release_type != 'major'
+        run: sleep 10800
+
+      - name: Download release assets
+        uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+
+      - name: Get version
+        id: version
+        run: echo "version=$(jq -r .version version.json)" >> $GITHUB_OUTPUT
+
+      - name: Push source to Sf2eNpcMaker
+        id: push
+        env:
+          MODULES_PAT: ${{ secrets.MODULES_RELEASE_PAT }}
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          rm -rf _sf2e_npc_repo
+          if ! git clone https://x-access-token:${MODULES_PAT}@github.com/JamesCfer/Sf2eNpcMaker.git _sf2e_npc_repo; then
+            echo "::warning::Clone failed (does the repo exist?). Skipping Sf2eNpcMaker release."
+            echo "repo_exists=false" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          echo "repo_exists=true" >> $GITHUB_OUTPUT
+          # Preserve the README maintained in the module repo when deleting stale files.
+          rsync -a --exclude=.git --exclude=README.md --delete Sf2eNpcMaker/ _sf2e_npc_repo/
+          cd _sf2e_npc_repo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Release v${VERSION}"
+          git push -u origin HEAD
+
+      - name: Create Sf2eNpcMaker versioned release
+        if: steps.push.outputs.repo_exists == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.MODULES_RELEASE_PAT }}
+          script: |
+            const fs = require('fs');
+            const owner = 'JamesCfer';
+            const repo = 'Sf2eNpcMaker';
+            const version = '${{ steps.version.outputs.version }}';
+            const tag = `v${version}`;
+            let release;
+            try {
+              release = (await github.rest.repos.getReleaseByTag({ owner, repo, tag })).data;
+              for (const asset of release.assets)
+                await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: asset.id });
+            } catch (e) {
+              if (e.status !== 404) throw e;
+              release = (await github.rest.repos.createRelease({
+                owner, repo, tag_name: tag, name: `v${version}`,
+                body: `Sf2eNpcMaker v${version}`, draft: false, prerelease: false,
+              })).data;
+            }
+            for (const [name, path] of [['module.json', 'Sf2eNpcMaker/module.json'], ['Sf2eNpcMaker.zip', 'Sf2eNpcMaker.zip']])
+              await github.rest.repos.uploadReleaseAsset({ owner, repo, release_id: release.id, name, data: fs.readFileSync(path) });
+
+      - name: Update Sf2eNpcMaker latest release
+        if: steps.push.outputs.repo_exists == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.MODULES_RELEASE_PAT }}
+          script: |
+            const fs = require('fs');
+            const owner = 'JamesCfer';
+            const repo = 'Sf2eNpcMaker';
+            const tag = 'latest';
+            const version = '${{ steps.version.outputs.version }}';
+            const list = await github.rest.repos.listReleases({ owner, repo, per_page: 100 });
+            let release = list.data.find(r => r.tag_name === tag);
+            if (release) {
+              for (const asset of release.assets)
+                await github.rest.repos.deleteReleaseAsset({ owner, repo, asset_id: asset.id });
+              await github.rest.repos.updateRelease({
+                owner, repo, release_id: release.id,
+                name: `latest (v${version})`,
+                body: `Always points to the latest release. Current: v${version}`,
+              });
+            } else {
+              release = (await github.rest.repos.createRelease({
+                owner, repo, tag_name: tag, name: `latest (v${version})`,
+                body: `Always points to the latest release. Current: v${version}`,
+                draft: false, prerelease: false,
+              })).data;
+            }
+            for (const [name, path] of [['module.json', 'Sf2eNpcMaker/module.json'], ['Sf2eNpcMaker.zip', 'Sf2eNpcMaker.zip']])
+              await github.rest.repos.uploadReleaseAsset({ owner, repo, release_id: release.id, name, data: fs.readFileSync(path) });
+
+
+      - name: Notify Foundry Sf2eNpcMaker Package
+        if: steps.push.outputs.repo_exists == 'true'
+        env:
+          FOUNDRYVTT_SF2E_NPC_RELEASE_TOKEN: ${{ secrets.FOUNDRYVTT_SF2E_NPC_RELEASE_TOKEN }}
+        run: |
+          # Retry on transient Foundry API errors with exponential backoff.
+          notify_foundry() {
+            local token="$1" payload="$2"
+            local attempt=1 max_attempts=5 delay=15
+            while :; do
+              local response http_code body
+              response=$(curl -s -w "\n%{http_code}" -X POST https://foundryvtt.com/_api/packages/release_version/ \
+                -H "Content-Type: application/json" \
+                -H "Authorization: ${token}" \
+                -d "$payload")
+              http_code=$(echo "$response" | tail -1)
+              body=$(echo "$response" | head -n -1)
+              echo "Attempt ${attempt}/${max_attempts} — HTTP status: $http_code"
+              echo "Response body: $body"
+              if [ "$http_code" -ge 200 ] && [ "$http_code" -lt 300 ]; then
+                echo "Foundry VTT release published."
+                return 0
+              fi
+              if [ "$http_code" -eq 400 ] && echo "$body" | grep -q "already exists"; then
+                echo "This version is already registered with Foundry VTT — treating as success."
+                return 0
+              fi
+              if { [ "$http_code" -eq 429 ] || [ "$http_code" -ge 500 ]; } && [ "$attempt" -lt "$max_attempts" ]; then
+                echo "Transient error (HTTP $http_code). Retrying in ${delay}s..."
+                sleep "$delay"
+                attempt=$((attempt + 1))
+                delay=$((delay * 2))
+                continue
+              fi
+              echo "::warning::Foundry VTT notify failed (HTTP $http_code) — the release itself succeeded, continuing."
+              return 0
+            done
+          }
+          VERSION="${{ steps.version.outputs.version }}"
+          PAYLOAD="{
+              \"id\": \"Sf2eNpcMaker\",
+              \"dry-run\": false,
+              \"release\": {
+                \"version\": \"${VERSION}\",
+                \"manifest\": \"https://github.com/JamesCfer/Sf2eNpcMaker/releases/download/latest/module.json\",
+                \"notes\": \"https://github.com/JamesCfer/Sf2eNpcMaker/releases/tag/v${VERSION}\",
+                \"compatibility\": {
+                  \"minimum\": \"13\",
+                  \"verified\": \"14\"
+                }
+              }
+            }"
+          notify_foundry "$FOUNDRYVTT_SF2E_NPC_RELEASE_TOKEN" "$PAYLOAD"
