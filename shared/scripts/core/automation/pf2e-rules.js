@@ -593,6 +593,9 @@ export function automatePf2eItem(item, opts = {}) {
   const ctx = { warnings: report.warnings, itemName: name, addPending };
 
   const existing = validateRules(sys.rules, ctx);
+  const flagged = item.flags?.cfer?.selfEffect;
+  if (flagged && !sys.selfEffect) sys.selfEffect = flagged;
+  if (item.flags?.cfer?.selfEffect) delete item.flags.cfer.selfEffect;
   if (sys.selfEffect && Array.isArray(sys.selfEffect.rules)) {
     const inner = validateRules(sys.selfEffect.rules, ctx);
     if (inner.length) {
