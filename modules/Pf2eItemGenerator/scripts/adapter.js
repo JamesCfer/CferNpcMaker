@@ -16,6 +16,7 @@ import { N8N_BASE, devUrl }          from './core/n8n.js';
 import { detectModuleFolder }        from './core/utils.js';
 import { sanitizeItemDataPf2e,
          tryFixItemValidationError } from './sanitizer.js';
+import { automateDocumentData }   from './core/automation/effects-foundry.js';
 
 const MODULE_FOLDER = detectModuleFolder('Pf2eItemGenerator');
 const ITEM_ENDPOINT = `${N8N_BASE}/webhook/pf2e-item-builder`;
@@ -152,6 +153,7 @@ export class Pf2eItemAdapter extends SystemAdapter {
     if (!itemData || typeof itemData !== 'object') throw new Error('No valid item data returned from server');
 
     sanitizeItemDataPf2e(itemData, formData.itemType);
+    await automateDocumentData(itemData, { kind: 'item' });
 
     let item, attempts = 0;
     const maxAttempts = 10;

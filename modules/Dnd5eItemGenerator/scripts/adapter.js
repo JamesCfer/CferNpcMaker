@@ -17,6 +17,7 @@ import { N8N_BASE, devUrl }               from './core/n8n.js';
 import { detectModuleFolder }             from './core/utils.js';
 import { sanitizeItemDataDnd5e,
          tryFixItemValidationErrorDnd5e } from './sanitizer.js';
+import { automateDocumentData }   from './core/automation/effects-foundry.js';
 
 const MODULE_FOLDER = detectModuleFolder('Dnd5eItemGenerator');
 const ITEM_ENDPOINT = `${N8N_BASE}/webhook/dnd5e-item-builder`;
@@ -166,6 +167,7 @@ export class Dnd5eItemAdapter extends SystemAdapter {
     if (!itemData || typeof itemData !== 'object') throw new Error('No valid item data returned from server');
 
     sanitizeItemDataDnd5e(itemData, formData.itemType, formData.rarity);
+    await automateDocumentData(itemData, { kind: 'item' });
 
     let item, attempts = 0;
     const maxAttempts = 10;

@@ -76,6 +76,22 @@ append the *next* template idea to the bottom so the list never runs dry.
 
 ---
 
+## Mechanical automation (rule elements / Active Effects)
+
+Engine: `shared/scripts/core/automation/` (runs client-side on every generated item, NPC and store item).
+
+- [x] PF2e/SF2e rule elements from description text: typed FlatModifiers (skills, saves, AC, Perception, actions like Grapple), DamageDice (riders, crit persistent, precision vs off-guard), Resistance/Weakness/Immunity, BaseSpeed, Sense, FastHealing/Regeneration, TokenLight.
+- [x] Auras: "allies within N feet gain…" → Aura RE + generated effect Item; activated ally buffs → selfEffect carrying an Aura.
+- [x] Conditional passives behind a RollOption toggle; Sneak Attack, Nimble Dodge, Power Attack, Void Healing, saves-vs-magic, Fast Healing N from the Bestiary glossary.
+- [x] Target debuffs → "Apply to target" effect link; item activations → linked effect with duration.
+- [x] D&D 5e: transfer Active Effects (AC, saves, skills, attack/damage, spell DC, dr/di/dv/ci, speeds, senses, advantage via roll.mode), weapon magicalBonus, Active Auras flags, NPC save/damage/heal activities with recharge.
+- [x] PF2e NPC + Item n8n prompts emit rule elements (DEV workflows). Push to prod with `node apply.js prod --write` once the module release ships.
+- [x] Starfinder 2e NPC maker (`modules/Sf2eNpcMaker`).
+- [ ] Starfinder 2e item generator (same engine; needs an n8n brief like the NPC one).
+- [ ] Starfinder 1e (`sfrpg`) — different data model, needs its own builder.
+- [ ] Roll20 port: reuse the engines for the Roll20 extension (no rule elements there; use them to fill sheet bonuses).
+- [ ] D&D 5e auras without the Active Auras module (dnd5e has no native aura support).
+
 ## User Experience
 - [x] 1. **Retry button on failed history entries** — failed entries show a Retry button that re-submits the same form data without re-typing
 - [x] 2. **Generation progress steps** — replace the spinner with labelled steps ("Sending request… Building spell mapping… Creating actor…")
