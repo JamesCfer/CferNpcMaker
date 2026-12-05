@@ -90,7 +90,7 @@ Engine: `shared/scripts/core/automation/` (runs client-side on every generated i
 - [ ] Starfinder 2e item generator (same engine; needs an n8n brief like the NPC one).
 - [ ] Starfinder 1e (`sfrpg`) — different data model, needs its own builder.
 - [ ] Roll20 port: reuse the engines for the Roll20 extension (no rule elements there; use them to fill sheet bonuses).
-- [ ] D&D 5e auras without the Active Auras module (dnd5e has no native aura support).
+- [x] D&D 5e auras without the Active Auras module (dnd5e has no native aura support).
 
 ## User Experience
 - [x] 1. **Retry button on failed history entries** — failed entries show a Retry button that re-submits the same form data without re-typing
