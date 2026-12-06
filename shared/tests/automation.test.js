@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { automatePf2eItem, automatePf2eActor, parseTarget, validateRules } from '../scripts/core/automation/pf2e-rules.js';
+import { auraApplies } from '../scripts/core/native-auras.js';
 import { automateDnd5eItem } from '../scripts/core/automation/dnd5e-effects.js';
 import { materializePendingEffects, stripPending } from '../scripts/core/automation/effects-foundry.js';
 import { plainText, parseDuration } from '../scripts/core/automation/text.js';
@@ -169,6 +170,15 @@ describe('dnd5e', () => {
     const item = d('equipment', 'Banner of Valor', '<p>While you hold this banner, allies within 15 feet of you gain a +2 bonus to saving throws.</p>');
     automateDnd5eItem(item);
     expect(item.effects[0].flags.ActiveAuras).toMatchObject({ isAura: true, aura: 'Allies', radius: '15' });
+  });
+
+  it('decides who a native aura reaches', () => {
+    const allies = { aura: 'Allies', radius: 15, ignoreSelf: true };
+    expect(auraApplies(allies, 1, 1, false)).toBe(true);
+    expect(auraApplies(allies, 1, -1, false)).toBe(false);
+    expect(auraApplies(allies, 1, 1, true)).toBe(false);
+    expect(auraApplies({ ...allies, ignoreSelf: false }, 1, 1, true)).toBe(true);
+    expect(auraApplies({ aura: 'Enemy', radius: 10, ignoreSelf: true }, 1, -1, false)).toBe(true);
   });
 
   it('sets magical bonus on weapons', () => {
