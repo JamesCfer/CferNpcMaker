@@ -1,0 +1,37 @@
+{
+  "id": "Sf2eItemGenerator",
+  "title": "SF2e Item Generator",
+  "description": "Generate Pathfinder 2e items (weapons, armor, consumables, treasure, and more) from a short description. Items are created directly in your world.",
+  "authors": [
+    {
+      "name": "JamesCfer"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/preload-templates.js",
+    "scripts/entry.js"
+  ],
+  "styles": [
+    "styles/builder.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  }
+}

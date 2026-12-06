@@ -87,7 +87,7 @@ Engine: `shared/scripts/core/automation/` (runs client-side on every generated i
 - [x] D&D 5e: transfer Active Effects (AC, saves, skills, attack/damage, spell DC, dr/di/dv/ci, speeds, senses, advantage via roll.mode), weapon magicalBonus, Active Auras flags, NPC save/damage/heal activities with recharge.
 - [x] PF2e NPC + Item n8n prompts emit rule elements (DEV workflows). Push to prod with `node apply.js prod --write` once the module release ships.
 - [x] Starfinder 2e NPC maker (`modules/Sf2eNpcMaker`).
-- [ ] Starfinder 2e item generator (same engine; needs an n8n brief like the NPC one).
+- [x] Starfinder 2e item generator (`modules/Sf2eItemGenerator`; reuses the PF2e item n8n webhook with a Starfinder brief — a dedicated SF2e brief in the n8n workflow is still optional).
 - [ ] Starfinder 1e (`sfrpg`) — different data model, needs its own builder.
 - [ ] Roll20 port: reuse the engines for the Roll20 extension (no rule elements there; use them to fill sheet bonuses).
 - [x] D&D 5e auras without the Active Auras module (dnd5e has no native aura support).
