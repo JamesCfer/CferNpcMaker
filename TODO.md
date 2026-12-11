@@ -89,7 +89,7 @@ Engine: `shared/scripts/core/automation/` (runs client-side on every generated i
 - [x] Starfinder 2e NPC maker (`modules/Sf2eNpcMaker`).
 - [x] Starfinder 2e item generator (`modules/Sf2eItemGenerator`; reuses the PF2e item n8n webhook with a Starfinder brief — a dedicated SF2e brief in the n8n workflow is still optional).
 - [ ] Starfinder 1e (`sfrpg`) — different data model, needs its own builder.
-- [ ] Roll20 port: reuse the engines for the Roll20 extension (no rule elements there; use them to fill sheet bonuses).
+- [x] Roll20 port: reuse the engines for the Roll20 extension (no rule elements there; use them to fill sheet bonuses). Item handouts now carry the bonuses (`roll20/core/sheet-bonuses.js`).
 - [x] D&D 5e auras without the Active Auras module (dnd5e has no native aura support).
 
 ## User Experience

@@ -6,6 +6,7 @@
  * item lives as a handout and is added to a character on demand.
  */
 import { makePlan } from '../plan.js';
+import { dnd5eSheetModifiers, pf2eSheetBonuses } from '../sheet-bonuses.js';
 import { plainText, rowId, titleCase, num, list, escapeHtml } from '../util.js';
 
 /* ── D&D 5e ─────────────────────────────────────────────── */
@@ -49,7 +50,7 @@ export function dnd5eItemFacts(item) {
 
 function dnd5eGive(item) {
   const f = dnd5eItemFacts(item);
-  const mods = [f.magicBonus ? `${f.type.includes('Weapon') ? 'Weapon Attacks' : 'AC'} +${f.magicBonus}` : ''].filter(Boolean).join(', ');
+  const mods = [f.magicBonus ? `${f.type.includes('Weapon') ? 'Weapon Attacks' : 'AC'} +${f.magicBonus}` : '', ...dnd5eSheetModifiers(item)].filter(Boolean).join(', ');
   const data = {
     Category: 'Items', 'Item Type': f.type, itemcount: f.quantity,
     ...(f.damage ? { Damage: f.damage, 'Damage Type': f.damageType } : {}),
@@ -88,7 +89,8 @@ export function pf2eItemFacts(item) {
 
 function pf2eGive(item) {
   const f = pf2eItemFacts(item);
-  const notes = [f.damage && `Damage ${f.damage}`, f.ac && `AC ${f.ac}`, f.price && `Price ${f.price}`, f.desc].filter(Boolean).join('\n');
+  const bonuses = pf2eSheetBonuses(item);
+  const notes = [f.damage && `Damage ${f.damage}`, f.ac && `AC ${f.ac}`, bonuses.length && `Bonuses: ${bonuses.join(', ')}`, f.price && `Price ${f.price}`, f.desc].filter(Boolean).join('\n');
   return {
     sheet: 'pf2e',
     rowsBySheetType: {

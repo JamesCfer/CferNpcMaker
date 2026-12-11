@@ -97,6 +97,19 @@ describe('items and stores', () => {
     expect(give.rowsBySheetType.pc.section).toBe('items-other');
   });
 
+  it('writes automated bonuses into the 5e sheet modifiers', () => {
+    const ring = { name: 'Ring of Warding', type: 'equipment', system: { description: { value: '<p>You gain a +1 bonus to AC and saving throws.</p>' } } };
+    const data = JSON.parse(mapItem('dnd5e')({ foundryItem: ring }).handouts[0].give.drop.attributes.drop_data);
+    expect(data.Modifiers).toContain('AC +1');
+    expect(data.Modifiers).toContain('Saving Throws +1');
+  });
+
+  it('adds PF2e flat modifiers to the item notes', () => {
+    const cloak = { name: 'Cloak of Stealth', type: 'equipment', system: { level: { value: 3 }, description: { value: '<p>You gain a +1 item bonus to Stealth checks.</p>' } } };
+    const notes = mapItem('pf2e')({ foundryItem: cloak }).handouts[0].give.rowsBySheetType.pc.fields.other_item_notes;
+    expect(notes).toContain('Bonuses: +1 item to Stealth');
+  });
+
   it('makes a store handout plus one per item', () => {
     const plan = mapStore('dnd5e')({ store: { name: 'The Hot Anvil', storeType: 'blacksmith', owner: { name: 'Brakka', race: 'Dwarf' }, inventory: [sword, { name: 'Dagger', type: 'weapon', system: {} }] } });
     expect(plan.handouts).toHaveLength(3);
