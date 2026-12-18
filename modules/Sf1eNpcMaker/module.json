@@ -1,0 +1,37 @@
+{
+  "id": "Sf1eNpcMaker",
+  "title": "SF1e NPC Auto-Builder",
+  "description": "Generate Starfinder 1e NPCs and aliens (abilities, EAC/KAC, saves, attacks and special abilities) from a short description. Actors are created directly in your world.",
+  "authors": [
+    {
+      "name": "JamesCfer"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/preload-templates.js",
+    "scripts/entry.js"
+  ],
+  "styles": [
+    "styles/builder.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "sfrpg",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  }
+}
