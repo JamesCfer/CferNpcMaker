@@ -69,6 +69,9 @@ append the *next* template idea to the bottom so the list never runs dry.
 - [x] T50. **PF2e Settlement — "Lime-kiln hamlet"** — a small, chalk-dusted hamlet of burners and haulers whose smouldering kilns light the hillside, supplying mortar to the nearby builders.
 - [x] T51. **PF2e Creature — "Ashen kiln-wight"** — a soot-grey undead that rises from a long-cold kiln, drawn to living warmth and leaving choking ash in its wake.
 - [x] T52. **D&D 5e Item — "Ashwarden's lantern"** — a shuttered iron lantern that burns without fuel, reveals hidden undead, and snuffs out with a word to leave the bearer unseen in darkness.
+- [x] T53. **PF2e Item — "Mossbound wayfarer's pot"** — a wax-sealed clay pot of damp moss that lets the carrier and nearby allies ignore bog and mud for a short march, spent until resealed.
+- [x] T54. **D&D 5e Creature — "Cinder-lung kilnhaunt"** — an ash-grey walled-in burner that wheezes choking soot and scorches with its touch, smouldering back together at each new moon.
+- [ ] T55. **Hero 6e Character — "Disaster-response medic"** — a field medic with healing powers who rushes into collapsing buildings and floods, calm under pressure but burning out from never being able to save everyone.
 
 > Each entry is sized to one cycle / one PR. Keep templates flavourful but
 > system-appropriate (no anachronisms, no modern names) and distinct from the
