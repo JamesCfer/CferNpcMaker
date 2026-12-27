@@ -73,7 +73,8 @@ append the *next* template idea to the bottom so the list never runs dry.
 - [x] T54. **D&D 5e Creature — "Cinder-lung kilnhaunt"** — an ash-grey walled-in burner that wheezes choking soot and scorches with its touch, smouldering back together at each new moon.
 - [x] T55. **Hero 6e Character — "Disaster-response medic"** — a field medic with healing powers who rushes into collapsing buildings and floods, calm under pressure but burning out from never being able to save everyone.
 - [x] T56. **PF2e NPC — "Tollhouse keeper"** — a sharp-eyed keeper of a lonely road tollhouse who tallies every traveller, sells hot meals and gossip, and knows who passed by night without paying.
-- [ ] T57. **D&D 5e Item — "Toll-keeper's tally cord"** — a knotted leather cord that keeps an exact count of creatures passing a doorway or gate and tugs at its owner when someone slips by unannounced.
+- [x] T57. **D&D 5e Item — "Toll-keeper's tally cord"** — a knotted leather cord that keeps an exact count of creatures passing a doorway or gate and tugs at its owner when someone slips by unannounced.
+- [ ] T58. **PF2e Settlement — "Salt-pan harvest village"** — a sun-bleached coastal village that rakes salt from shallow evaporation pans, its fortunes tied to dry weather, the tides, and whoever buys the harvest.
 
 > Each entry is sized to one cycle / one PR. Keep templates flavourful but
 > system-appropriate (no anachronisms, no modern names) and distinct from the
