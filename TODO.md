@@ -75,7 +75,8 @@ append the *next* template idea to the bottom so the list never runs dry.
 - [x] T56. **PF2e NPC — "Tollhouse keeper"** — a sharp-eyed keeper of a lonely road tollhouse who tallies every traveller, sells hot meals and gossip, and knows who passed by night without paying.
 - [x] T57. **D&D 5e Item — "Toll-keeper's tally cord"** — a knotted leather cord that keeps an exact count of creatures passing a doorway or gate and tugs at its owner when someone slips by unannounced.
 - [x] T58. **PF2e Settlement — "Salt-pan harvest village"** — a sun-bleached coastal village that rakes salt from shallow evaporation pans, its fortunes tied to dry weather, the tides, and whoever buys the harvest.
-- [ ] T59. **PF2e NPC — "Salt factor"** — a merchant's buying agent who weighs the season's harvest, advances credit against the next one, and keeps a ledger that half a village would love to see burned.
+- [x] T59. **PF2e NPC — "Salt factor"** — a merchant's buying agent who weighs the season's harvest, advances credit against the next one, and keeps a ledger that half a village would love to see burned.
+- [ ] T60. **D&D 5e Item — "Factor's true-weights"** — a nested set of brass weights that chimes softly when a balance has been tampered with or a load padded with water or sand.
 
 > Each entry is sized to one cycle / one PR. Keep templates flavourful but
 > system-appropriate (no anachronisms, no modern names) and distinct from the
